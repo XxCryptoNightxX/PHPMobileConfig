@@ -21,3 +21,11 @@ Only the following are included in the current version:
 * CalDAV
 * CardDAV
 * Mail
+
+## XML text serialization in this fork
+
+Raw profile text is serialized once with XML escaping. Literal entity-looking values such as `&amp;`, quotes, Unicode and carriage returns survive a parse round trip unchanged. Invalid UTF-8 and XML 1.0 control characters raise `InvalidArgumentException`; credentials are never silently substituted or dropped. Outgoing mail password markup is kept in a local fragment rather than overwriting the raw password.
+
+Run `php -n tests/xml_roundtrip.php` with DOM/libxml/XML available. The synthetic in-memory tests were verified on PHP 8.4.29. They exercise payload text and repeat serialization without installing profiles, accessing real accounts/certificates, signing, or making network requests. This is serialization verification, not a full legacy application/runtime compatibility or signing assessment.
+
+All four mail/calendar/address-book port fields are validated at serialization. Integer or decimal-digit string values in 1–65535 serialize as canonical plist integers (leading zeroes normalize without changing the configured raw value). Markup, booleans, null, floats, whitespace/sign/exponent syntax, and overflow are rejected with a value-free error.

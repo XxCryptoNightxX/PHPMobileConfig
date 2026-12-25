@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/class.xmltext.php';
 class profile extends config
 {
 
@@ -93,29 +94,29 @@ class profile extends config
 					<key>AutoJoin</key>
 					<true/>
 					<key>EncryptionType</key>
-					<string>".$this->wifi->encryption."</string>
+					<string>" . ProfileXmlText::encode($this->wifi->encryption) . "</string>
 					<key>HIDDEN_NETWORK</key>
 					<false/>
 					<key>Password</key>
-					<string>".$this->wifi->key."</string>
+					<string>" . ProfileXmlText::encode($this->wifi->key) . "</string>
 					<key>PayloadDescription</key>
 					<string>Verbindungseinstellungen für drahtloses Netzwerk konfigurieren.</string>
 					<key>PayloadDisplayName</key>
-					<string>Wi-Fi (".$this->wifi->ssid.")</string>
+					<string>Wi-Fi (" . ProfileXmlText::encode($this->wifi->ssid) . ")</string>
 					<key>PayloadIdentifier</key>
-					<string>".$this->identifier().".wifi</string>
+					<string>" . ProfileXmlText::encode($this->identifier()) . ".wifi</string>
 					<key>PayloadOrganization</key>
-					<string>".$this->organization->fullName."</string>
+					<string>" . ProfileXmlText::encode($this->organization->fullName) . "</string>
 					<key>PayloadType</key>
 					<string>com.apple.wifi.managed</string>
 					<key>PayloadUUID</key>
-					<string>".HELPER::get_uuid()."</string>
+					<string>" . ProfileXmlText::encode(HELPER::get_uuid()) . "</string>
 					<key>PayloadVersion</key>
 					<integer>1</integer>
 					<key>ProxyType</key>
 					<string>None</string>
 					<key>SSID_STR</key>
-					<string>".$this->wifi->ssid."</string>
+					<string>" . ProfileXmlText::encode($this->wifi->ssid) . "</string>
 				</dict>";
 		$this->controlProfileContainsData = true;
 				return $wifi;
@@ -144,29 +145,29 @@ class profile extends config
 		$caldav = "
 					<dict>
 						<key>CalDAVAccountDescription</key>
-						<string>".$this->caldav->desc."</string>
+						<string>" . ProfileXmlText::encode($this->caldav->desc) . "</string>
 						<key>CalDAVHostName</key>
-						<string>".$this->caldav->host."</string>
+						<string>" . ProfileXmlText::encode($this->caldav->host) . "</string>
 						<key>CalDAVPassword</key>
-						<string>".$this->caldav->password."</string>
+						<string>" . ProfileXmlText::encode($this->caldav->password) . "</string>
 						<key>CalDAVPort</key>".
-						$this->returnValue($this->caldav->port)."
+						$this->returnValue(ProfileXmlText::port($this->caldav->port))."
 						<key>CalDAVUseSSL</key>".
 						$this->returnValue($this->caldav->useSSL)."
 						<key>CalDAVUsername</key>
-						<string>".$this->caldav->user."</string>
+						<string>" . ProfileXmlText::encode($this->caldav->user) . "</string>
 						<key>PayloadDescription</key>
 						<string>CalDAV-Account konfigurieren</string>
 						<key>PayloadDisplayName</key>
-						<string>CalDAV (".$this->profile->desc.": Kalender)</string>
+						<string>CalDAV (" . ProfileXmlText::encode($this->profile->desc) . ": Kalender)</string>
 						<key>PayloadIdentifier</key>
-						<string>".$this->identifier().".caldav</string>
+						<string>" . ProfileXmlText::encode($this->identifier()) . ".caldav</string>
 						<key>PayloadOrganization</key>
-						<string>".$this->organization->fullName."</string>
+						<string>" . ProfileXmlText::encode($this->organization->fullName) . "</string>
 						<key>PayloadType</key>
 						<string>com.apple.caldav.account</string>
 						<key>PayloadUUID</key>
-						<string>" . HELPER::get_uuid() . "</string>
+						<string>" . ProfileXmlText::encode(HELPER::get_uuid()) . "</string>
 						<key>PayloadVersion</key>
 						<integer>1</integer>
 					</dict>";
@@ -179,13 +180,13 @@ class profile extends config
 	{		
 		if($this->mail->incoming->password === $this->mail->outgoing->password)
 		{
-			$this->mail->outgoing->password = "<key>OutgoingPasswordSameAsIncomingPassword</key>
+			$outgoingPasswordXml = "<key>OutgoingPasswordSameAsIncomingPassword</key>
 												<true/>";
 		}
 		else
 		{
-			$this->mail->outgoing->password = "<key>OutgoingPassword</key>
-												<string>".$this->mail->outgoing->password."</string>
+			$outgoingPasswordXml = "<key>OutgoingPassword</key>
+												<string>" . ProfileXmlText::encode($this->mail->outgoing->password) . "</string>
 												<key>OutgoingPasswordSameAsIncomingPassword</key>
 												<false/>";
 		}
@@ -228,48 +229,48 @@ class profile extends config
 		$mail = "
 					<dict>
 						<key>EmailAccountDescription</key>
-						<string>".$this->mail->desc."</string>
+						<string>" . ProfileXmlText::encode($this->mail->desc) . "</string>
 						<key>EmailAccountName</key>
-						<string>".$this->mail->name."</string>
+						<string>" . ProfileXmlText::encode($this->mail->name) . "</string>
 						<key>EmailAccountType</key>
 						<string>EmailTypeIMAP</string>
 						<key>EmailAddress</key>
-						<string>".$this->mail->email."</string>
+						<string>" . ProfileXmlText::encode($this->mail->email) . "</string>
 						<key>IncomingMailServerAuthentication</key>
 						<string>EmailAuthPassword</string>
 						<key>IncomingMailServerHostName</key>
-						<string>".$this->mail->incoming->host."</string>
+						<string>" . ProfileXmlText::encode($this->mail->incoming->host) . "</string>
 						<key>IncomingMailServerPortNumber</key>
-						<integer>".$this->mail->incoming->port."</integer>
+						<integer>".ProfileXmlText::port($this->mail->incoming->port)."</integer>
 						<key>IncomingMailServerUseSSL</key>".
 						$this->returnValue($this->mail->incoming->useSSL)."
 						<key>IncomingMailServerUsername</key>
-						<string>".$this->mail->incoming->user."</string>
+						<string>" . ProfileXmlText::encode($this->mail->incoming->user) . "</string>
 						<key>IncomingPassword</key>
-						<string>".$this->mail->incoming->password."</string>
+						<string>" . ProfileXmlText::encode($this->mail->incoming->password) . "</string>
 						<key>OutgoingMailServerAuthentication</key>
 						<string>EmailAuthPassword</string>
 						<key>OutgoingMailServerHostName</key>
-						<string>".$this->mail->outgoing->host."</string>
+						<string>" . ProfileXmlText::encode($this->mail->outgoing->host) . "</string>
 						<key>OutgoingMailServerPortNumber</key>
-						<integer>".$this->mail->outgoing->port."</integer>
+						<integer>".ProfileXmlText::port($this->mail->outgoing->port)."</integer>
 						<key>OutgoingMailServerUseSSL</key>".
 						$this->returnValue($this->mail->outgoing->useSSL)."
 						<key>OutgoingMailServerUsername</key>
-						<string>".$this->mail->outgoing->user."</string>
-						".$this->mail->outgoing->password."
+						<string>" . ProfileXmlText::encode($this->mail->outgoing->user) . "</string>
+						".$outgoingPasswordXml."
 						<key>PayloadDescription</key>
 						<string>E-Mail-Account konfigurieren.</string>
 						<key>PayloadDisplayName</key>
 						<string>IMAP-Account (Firmenaccount)</string>
 						<key>PayloadIdentifier</key>
-						<string>".$this->organization->identifier.".email</string>
+						<string>" . ProfileXmlText::encode($this->organization->identifier) . ".email</string>
 						<key>PayloadOrganization</key>
-						<string>".$this->organization->fullName."</string>
+						<string>" . ProfileXmlText::encode($this->organization->fullName) . "</string>
 						<key>PayloadType</key>
 						<string>com.apple.mail.managed</string>
 						<key>PayloadUUID</key>
-						<string>".HELPER::get_uuid()."</string>
+						<string>" . ProfileXmlText::encode(HELPER::get_uuid()) . "</string>
 						<key>PayloadVersion</key>
 						<integer>1</integer>
 					</dict>";
@@ -299,29 +300,29 @@ class profile extends config
 		$carddav = "
 					<dict>
 						<key>CardDAVAccountDescription</key>
-						<string>".$this->carddav->desc."</string>
+						<string>" . ProfileXmlText::encode($this->carddav->desc) . "</string>
 						<key>CardDAVHostName</key>
-						<string>".$this->carddav->host."</string>
+						<string>" . ProfileXmlText::encode($this->carddav->host) . "</string>
 						<key>CardDAVPassword</key>
-						<string>".$this->carddav->password."</string>
+						<string>" . ProfileXmlText::encode($this->carddav->password) . "</string>
 						<key>CardDAVPort</key>".
-						$this->returnValue($this->carddav->port)."
+						$this->returnValue(ProfileXmlText::port($this->carddav->port))."
 						<key>CardDAVUseSSL</key>".
 						$this->returnValue($this->carddav->useSSL)."
 						<key>CardDAVUsername</key>
-						<string>".$this->carddav->user."</string>
+						<string>" . ProfileXmlText::encode($this->carddav->user) . "</string>
 						<key>PayloadDescription</key>
 						<string>CardDAV-Accounts konfigurieren</string>
 						<key>PayloadDisplayName</key>
 						<string>CardDAV</string>
 						<key>PayloadIdentifier</key>
-						<string>".$this->identifier().".carddav</string>
+						<string>" . ProfileXmlText::encode($this->identifier()) . ".carddav</string>
 						<key>PayloadOrganization</key>
-						<string>".$this->organization->fullName."</string>
+						<string>" . ProfileXmlText::encode($this->organization->fullName) . "</string>
 						<key>PayloadType</key>
 						<string>com.apple.carddav.account</string>
 						<key>PayloadUUID</key>
-						<string>" . HELPER::get_uuid() . "</string>
+						<string>" . ProfileXmlText::encode(HELPER::get_uuid()) . "</string>
 						<key>PayloadVersion</key>
 						<integer>1</integer>
 					</dict>";
@@ -344,15 +345,15 @@ class profile extends config
 							<key>PayloadDescription</key>
 							<string>Sorgt für die Geräte-Authentifizierung (Zertifikat oder Identität).</string>
 							<key>PayloadDisplayName</key>
-							<string>".$name."</string>
+							<string>" . ProfileXmlText::encode($name) . "</string>
 							<key>PayloadIdentifier</key>
-							<string>".$this->profile->identifier."Zertifikat</string>
+							<string>" . ProfileXmlText::encode($this->profile->identifier) . "Zertifikat</string>
 							<key>PayloadOrganization</key>
-							<string>".$this->organization->fullName."</string>
+							<string>" . ProfileXmlText::encode($this->organization->fullName) . "</string>
 							<key>PayloadType</key>
 							<string>com.apple.security.pkcs1</string>". // add type
 							"<key>PayloadUUID</key>
-							<string>".HELPER::get_uuid()."</string>
+							<string>" . ProfileXmlText::encode(HELPER::get_uuid()) . "</string>
 							<key>PayloadVersion</key>
 							<integer>1</integer>
 						</dict>";
@@ -403,7 +404,7 @@ class profile extends config
 		// Return string
 		elseif(is_string($value))
 		{
-			$value	= "\n						<string>$value</string>";
+			$value = "\n\t\t\t\t\t\t<string>" . ProfileXmlText::encode($value) . "</string>";
 		}
 		else
 		{
@@ -422,7 +423,7 @@ class profile extends config
 			die('Fehler bei Key: ' . $key);
 		}
 		
-		$key	= "\n						<key>$key</key>";
+		$key = "\n\t\t\t\t\t\t<key>" . ProfileXmlText::encode($key) . "</key>";
 
 		return $key.$value;
 	}
